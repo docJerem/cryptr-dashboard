@@ -118,8 +118,28 @@
         </main>
         
 <!-- Colonne secondaire fixe (desktop XL+) -->
-        <aside class="fixed inset-y-0 left-20 z-40 hidden w-96 overflow-y-auto border-r border-base-300 bg-base-100 p-6 xl:block">
+        <aside class="fixed inset-y-0 left-20 z-40 hidden w-96 overflow-y-auto border-r border-base-300 bg-base-100 py-6 xl:block">
           <!-- Contenu secondaire -->
+          <.table_pin_rows groups={
+            %{
+              "A" => ["Ant-Man", "Aquaman", "Asterix", "The Atom", "The Avengers"],
+              "B" => ["Batgirl", "Batman", "Batwoman", "Black Canary", "Black Panther"],
+              "C" => ["Captain America", "Captain Marvel", "Catwoman", "Conan the Barbarian"],
+              "D" => ["Daredevil", "The Defenders", "Doc Savage", "Doctor Strange"],
+              "E" => ["Elektra"],
+              "F" => ["Fantastic Four"],
+              "G" => ["Ghost Rider", "Green Arrow", "Green Lantern", "Guardians of the Galaxy"],
+              "H" => ["Hawkeye", "Hellboy", "Incredible Hulk"],
+              "I" => ["Iron Fist", "Iron Man"],
+              "M" => ["Marvelman"],
+              "R" => ["Robin", "The Rocketeer"],
+              "S" => ["The Shadow", "Spider-Man", "Sub-Mariner", "Supergirl", "Superman"],
+              "T" => ["Teenage Mutant Ninja Turtles", "Thor"],
+              "W" => ["The Wasp", "Watchmen", "Wolverine", "Wonder Woman"],
+              "X" => ["X-Men"],
+              "Z" => ["Zatanna", "Zatara"]
+            }
+          } />
         </aside>
       </div>
       
