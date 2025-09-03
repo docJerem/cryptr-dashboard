@@ -64,7 +64,8 @@ defmodule Dashboard.MixProject do
       {:bandit, "~> 1.5"},
 
       # PROJECT
-      {:cryptr_core, "~> 0.1", organization: "cryptr"}
+      {:cryptr_core, "~> 0.1", organization: "cryptr"},
+      {:daisy_ui_components, "~> 0.9"}
     ]
   end
 

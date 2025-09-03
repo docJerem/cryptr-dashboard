@@ -84,6 +84,10 @@ defmodule DashboardWeb do
 
       # HTML escaping functionality
       import Phoenix.HTML
+
+      # Import DaisyUI components into your project
+      use DaisyUIComponents
+
       # Core UI components
       import DashboardWeb.CoreComponents
 

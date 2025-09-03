@@ -58,6 +58,8 @@ config :cryptr_core,
   repo: CryptrCore.Repo,
   locales: ~w(en-US fr-FR pt-BR)a
 
+config :daisy_ui_components, translate_function: &DashboardWeb.CoreComponents.translate_error/1
+
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
 import_config "#{config_env()}.exs"
