@@ -130,6 +130,9 @@
 
           <.text_input class="w-full" ghost placeholder="Search organization" type="text" />
 
+          <div class="bg-base-300">
+            <.org_filters filters={%{}} class="mb-4" />
+          </div>
           <.pinned_menu groups={
             %{
               "A" => ["Ant-Man", "Aquaman", "Asterix", "The Atom", "The Avengers"],
