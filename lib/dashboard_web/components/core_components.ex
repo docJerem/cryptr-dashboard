@@ -83,70 +83,76 @@ defmodule DashboardWeb.CoreComponents do
   ## CUSTOM COMPONENTS (WIP)
 
   @doc """
-  Alphabetical pinned rows table (DaisyUI v5).
+  Pinned grouped menu (DaisyUI v5) avec sections sticky.
 
   ## Props
-    * `:groups` – map `%{"A" => ["Ant-Man", ...]}` ou liste `[{"A", [...]}, ...]`
-    * `:height` – classe Tailwind de hauteur du conteneur (ex: "max-h-96") – défaut "max-h-96"
-    * `:class` – classes supplémentaires pour `<table>`
-    * `:row_class` – classes pour `<td>`
-    * `:zebra` – active `table-zebra` si `true`
+    * `:groups`    – map `%{"A" => ["Ant-Man", ...]}` ou liste `[{"A", [...]}, ...]`
+                     Les items peuvent être :
+                       - "Batman" (string) -> href construit via `base_to` + slug
+                       - {"Batman", "/heroes/batman"} (tuple)
+                       - %{label: "Batman", href: "/heroes/batman"} (map)
+    * `:base_to`   – préfixe URL pour auto-générer les href quand item est une string
+    * `:height`    – classe Tailwind de hauteur (ex: "max-h-96")
+    * `:menu_class`– classes supplémentaires sur le <ul class="menu">
+    * `:link_class`– classes supplémentaires sur les <a>
+    * `:title_class`– classes supplémentaires sur les titres de section sticky
 
   ## Slots
-    * `:row` – contenu custom de la ligne. Reçoit `:item`.
-
+    * `:item` – contenu custom de l’ancre. Reçoit `:item` et `:href`.
   """
   attr :groups, :any, required: true
+  attr :base_to, :string, default: nil
   attr :height, :string, default: "max-h-96"
-  attr :class, :string, default: nil
-  attr :row_class, :string, default: nil
-  attr :zebra, :boolean, default: false
+  attr :menu_class, :string, default: nil
+  attr :link_class, :string, default: "justify-start"
+  attr :title_class, :string, default: nil
 
-  slot :row, doc: "Custom row. Gets :item" do
+  slot :item do
     attr :item, :any
+    attr :href, :string
   end
 
-  def table_pin_rows(assigns) do
+  def pinned_menu(assigns) do
     groups = normalize_groups(assigns.groups)
     assigns = assign(assigns, groups: groups)
 
     ~H"""
-    <div class={["overflow-y-auto", @height]}>
-      <table class={["table table-pin-rows", @zebra && "table-zebra", @class || "bg-base-100"]}>
-        <!-- thead optionnel si tu veux des colonnes nommées -->
-        <!-- <thead><tr><th>Label</th></tr></thead> -->
-
-        <tbody :for={{section, items} <- @groups} id={"grp-#{section}"}>
-          <!-- Row "pinnée" pour la section -->
-          <tr>
-            <th class="sticky top-0 z-[1] bg-base-200/90 backdrop-blur supports-[backdrop-filter]:bg-base-200/70 text-base-content/70 font-semibold tracking-wide">
-              {section}
-            </th>
-          </tr>
+    <nav class="overflow-y-auto">
+      <ul class={[
+        "menu menu-vertical bg-base-100 rounded-box w-full p-0",
+        @menu_class
+      ]}>
+        <%= for {section, items} <- @groups do %>
+          <li class={[
+            "menu-title sticky top-0 z-[1] bg-base-200/90 backdrop-blur",
+            "supports-[backdrop-filter]:bg-base-200/70 text-base-content/70",
+            @title_class
+          ]}>
+            <span>{section}</span>
+          </li>
 
           <%= for item <- items do %>
-            <tr>
-              <td class={@row_class}>
-                <%= if @row != [] do %>
-                  {render_slot(@row, item: item)}
+            <% href = item_href(item, @base_to) %>
+            <li>
+              <a href={href} class={["gap-2", @link_class]}>
+                <%= if @item != [] do %>
+                  {render_slot(@item, item: item, href: href)}
                 <% else %>
-                  {item}
+                  {item_label(item)}
                 <% end %>
-              </td>
-            </tr>
+              </a>
+            </li>
           <% end %>
-        </tbody>
-      </table>
-    </div>
+        <% end %>
+      </ul>
+    </nav>
     """
   end
 
   ## Helpers
 
-  defp normalize_groups(groups) when is_map(groups) do
-    groups
-    |> Enum.sort_by(fn {k, _} -> k end, :asc)
-  end
+  defp normalize_groups(groups) when is_map(groups),
+    do: groups |> Enum.sort_by(fn {k, _} -> k end, :asc)
 
   defp normalize_groups(groups) when is_list(groups) do
     cond do
@@ -158,7 +164,32 @@ defmodule DashboardWeb.CoreComponents do
 
       true ->
         raise ArgumentError,
-              "table_pin_rows :groups must be a map or a list of {section, items} or %{section, items}"
+              "pinned_menu :groups must be a map or a list of {section, items} or %{section, items}"
     end
+  end
+
+  defp item_label(item) when is_binary(item), do: item
+  defp item_label({label, _href}) when is_binary(label), do: label
+  defp item_label(%{label: label}) when is_binary(label), do: label
+  defp item_label(other), do: inspect(other)
+
+  defp item_href(%{href: href}, _), do: href
+  defp item_href({_, href}, _) when is_binary(href), do: href
+
+  defp item_href(item, base) when is_binary(item) and is_binary(base),
+    do: base <> "/" <> slug(item)
+
+  defp item_href(_item, _base), do: "#"
+
+  defp slug(text) do
+    text
+    |> String.downcase()
+    |> String.normalize(:nfd)
+    # retire diacritiques
+    |> String.replace(~r/\p{Mn}/u, "")
+    # retire ponctuation
+    |> String.replace(~r/[^a-z0-9\s-]/u, "")
+    # espaces -> tirets
+    |> String.replace(~r/\s+/u, "-")
   end
 end
