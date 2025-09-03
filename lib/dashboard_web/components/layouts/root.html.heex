@@ -34,112 +34,246 @@
     <!-- html[data-theme="dark"] possible si tu veux forcer un thème DaisyUI -->
 <!-- Corps conseillé : <html class="h-full"><body class="h-full"> -->
 
-<div class="drawer lg:drawer-open">
-  <input id="app-drawer" type="checkbox" class="drawer-toggle" />
+    <div class="drawer lg:drawer-open">
+      <input id="app-drawer" type="checkbox" class="drawer-toggle" />
+      
+<!-- ============== CONTENT ============== -->
+      <div class="drawer-content min-h-screen bg-base-100">
+        <!-- Top bar mobile -->
+        <div class="navbar bg-base-200 sticky top-0 z-40 shadow sm:px-6 lg:hidden">
+          <div class="navbar-start">
+            <label for="app-drawer" class="btn btn-ghost btn-square" aria-label="Open sidebar">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="size-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+                />
+              </svg>
+            </label>
+          </div>
+          <div class="navbar-center font-semibold text-base-content">Dashboard</div>
+          <div class="navbar-end"></div>
+        </div>
+        
+<!-- Rail desktop (icônes only) -->
+        <div class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-50 lg:block lg:w-20 bg-base-200 border-r border-base-300">
+          <div class="h-16 flex items-center justify-center">
+            <.dropdown>
+              <div tabindex="0" role="button" class="btn m-1">
+                <img
+                  src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                  alt="Your Company"
+                  class="h-8 w-auto"
+                />
+              </div>
+              <.card
+                tabindex="0"
+                class="dropdown-content bg-base-200 ml-1 z-[1] w-64 shadow-xl"
+              >
+                <div class="bg-base-300 rounded-t-box p-3">
+                  <h3 class="text-sm font-bold">Communitiz App</h3>
+                  <p class="text-xs font-bold text-gray-400">john.doe@communitiz.app</p>
+                </div>
+                <:card_body>
+                  <.menu class="bg-base-200 rounded-box w-full" size="sm">
+                    <:item><a>sm item 1</a></:item>
+                    <:item><a>sm item 2</a></:item>
+                  </.menu>
+                  <div class="divider"></div>
+                  <.menu class="bg-base-200 rounded-box w-full" size="sm">
+                    <:item><a>sm item 1</a></:item>
+                    <:item><a>sm item 2</a></:item>
+                  </.menu>
+                </:card_body>
+                <:card_actions class="bg-base-300 p-3">
+                  <button class="btn btn-secondary">Log out</button>
+                </:card_actions>
+              </.card>
+            </.dropdown>
+          </div>
 
-  <!-- ============== CONTENT ============== -->
-  <div class="drawer-content min-h-screen bg-base-100">
-    <!-- Top bar mobile -->
-    <div class="navbar bg-base-200 sticky top-0 z-40 shadow sm:px-6 lg:hidden">
-      <div class="navbar-start">
-        <label for="app-drawer" class="btn btn-ghost btn-square" aria-label="Open sidebar">
-          <svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
-          </svg>
-        </label>
+          <.menu class="bg-transparent w-full gap-1 items-center" direction="vertical">
+            <:item><a><.icon name="hero-home" /></a></:item>
+            <:item><a><.icon name="hero-exclamation-circle" /></a></:item>
+            <:item><a><.icon name="hero-chart-bar" /></a></:item>
+          </.menu>
+        </div>
+        
+<!-- Main area -->
+        <main class="lg:pl-20">
+          <div class="xl:pl-96">
+            <div class="px-4 py-10 sm:px-6 lg:px-8 lg:py-6">
+              <!-- Ton contenu principal -->
+              {@inner_content}
+            </div>
+          </div>
+        </main>
+        
+<!-- Colonne secondaire fixe (desktop XL+) -->
+        <aside class="fixed inset-y-0 left-20 z-40 hidden w-96 overflow-y-auto border-r border-base-300 bg-base-100 p-6 xl:block">
+          <!-- Contenu secondaire -->
+        </aside>
       </div>
-      <div class="navbar-center font-semibold text-base-content">Dashboard</div>
-      <div class="navbar-end"></div>
-    </div>
-
-    <!-- Rail desktop (icônes only) -->
-    <div class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-50 lg:block lg:w-20 lg:overflow-y-auto bg-base-200 border-r border-base-300">
-      <div class="h-16 flex items-center justify-center">
-        <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500" alt="Your Company" class="h-8 w-auto">
-      </div>
-
-      <.menu class="bg-transparent w-full gap-1 items-center" direction="vertical">
-        <:item><a><.icon name="hero-home" /></a></:item>
-        <:item><a><.icon name="hero-exclamation-circle" /></a></:item>
-        <:item><a><.icon name="hero-chart-bar" /></a></:item>
-      </.menu>
-    </div>
-
-    <!-- Main area -->
-    <main class="lg:pl-20">
-      <div class="xl:pl-96">
-        <div class="px-4 py-10 sm:px-6 lg:px-8 lg:py-6">
-          <!-- Ton contenu principal -->
-          {@inner_content}
+      
+<!-- ============== DRAWER SIDE (mobile) ============== -->
+      <div class="drawer-side lg:hidden">
+        <label for="app-drawer" class="drawer-overlay"></label>
+        <div class="min-h-full w-80 bg-base-200">
+          <!-- Close button (optionnel) -->
+          <div class="flex justify-end p-4">
+            <label for="app-drawer" class="btn btn-ghost btn-square" aria-label="Close sidebar">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="size-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </label>
+          </div>
+          <!-- Logo -->
+          <div class="flex h-16 items-center px-6">
+            <img
+              src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600"
+              alt="Your Company"
+              class="h-8 w-auto"
+            />
+          </div>
+          <!-- Nav -->
+          <ul class="menu px-4 pb-6">
+            <li>
+              <a class="active">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-6 shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m2.25 12 8.954-8.955a1.125 1.125 0 0 1 1.591 0L21.75 12M4.5 9.75V20.25A1.125 1.125 0 0 0 5.625 21.375H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21.375h4.125A1.125 1.125 0 0 0 19.875 20.25V9.75"
+                  />
+                </svg>
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <a>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-6 shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.231A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766A6.375 6.375 0 0 1 14.25 16.125M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"
+                  />
+                </svg>
+                Team
+              </a>
+            </li>
+            <li>
+              <a>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-6 shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12A1.5 1.5 0 0 0 9.88 3h-5.38A2.25 2.25 0 0 0 2.25 5.25v12A2.25 2.25 0 0 0 4.5 19.5h15A2.25 2.25 0 0 0 21.75 17.25V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z"
+                  />
+                </svg>
+                Projects
+              </a>
+            </li>
+            <li>
+              <a>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-6 shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5A2.25 2.25 0 0 1 5.25 5.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25M5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25"
+                  />
+                </svg>
+                Calendar
+              </a>
+            </li>
+            <li>
+              <a>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-6 shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15.75 17.25v3.375A1.125 1.125 0 0 1 14.625 21.75H4.875A1.125 1.125 0 0 1 3.75 20.625V7.875A1.125 1.125 0 0 1 4.875 6.75H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375A1.125 1.125 0 0 0 20.25 16.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375A1.125 1.125 0 0 0 8.25 3.375v3.5m7.5 10.375H9.375A1.125 1.125 0 0 1 8.25 16.125v-9.25"
+                  />
+                </svg>
+                Documents
+              </a>
+            </li>
+            <li>
+              <a>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-6 shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z"
+                  />
+                </svg>
+                Reports
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
-    </main>
-
-    <!-- Colonne secondaire fixe (desktop XL+) -->
-    <aside class="fixed inset-y-0 left-20 z-40 hidden w-96 overflow-y-auto border-r border-base-300 bg-base-100 p-6 xl:block">
-      <!-- Contenu secondaire -->
-    </aside>
-  </div>
-
-  <!-- ============== DRAWER SIDE (mobile) ============== -->
-  <div class="drawer-side lg:hidden">
-    <label for="app-drawer" class="drawer-overlay"></label>
-    <div class="min-h-full w-80 bg-base-200">
-      <!-- Close button (optionnel) -->
-      <div class="flex justify-end p-4">
-        <label for="app-drawer" class="btn btn-ghost btn-square" aria-label="Close sidebar">
-          <svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
-          </svg>
-        </label>
-      </div>
-      <!-- Logo -->
-      <div class="flex h-16 items-center px-6">
-        <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600" alt="Your Company" class="h-8 w-auto">
-      </div>
-      <!-- Nav -->
-      <ul class="menu px-4 pb-6">
-        <li><a class="active">
-          <svg xmlns="http://www.w3.org/2000/svg" class="size-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955a1.125 1.125 0 0 1 1.591 0L21.75 12M4.5 9.75V20.25A1.125 1.125 0 0 0 5.625 21.375H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21.375h4.125A1.125 1.125 0 0 0 19.875 20.25V9.75"/>
-          </svg>
-          Dashboard
-        </a></li>
-        <li><a>
-          <svg xmlns="http://www.w3.org/2000/svg" class="size-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.231A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766A6.375 6.375 0 0 1 14.25 16.125M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/>
-          </svg>
-          Team
-        </a></li>
-        <li><a>
-          <svg xmlns="http://www.w3.org/2000/svg" class="size-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12A1.5 1.5 0 0 0 9.88 3h-5.38A2.25 2.25 0 0 0 2.25 5.25v12A2.25 2.25 0 0 0 4.5 19.5h15A2.25 2.25 0 0 0 21.75 17.25V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z"/>
-          </svg>
-          Projects
-        </a></li>
-        <li><a>
-          <svg xmlns="http://www.w3.org/2000/svg" class="size-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5A2.25 2.25 0 0 1 5.25 5.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25M5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25"/>
-          </svg>
-          Calendar
-        </a></li>
-        <li><a>
-          <svg xmlns="http://www.w3.org/2000/svg" class="size-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375A1.125 1.125 0 0 1 14.625 21.75H4.875A1.125 1.125 0 0 1 3.75 20.625V7.875A1.125 1.125 0 0 1 4.875 6.75H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375A1.125 1.125 0 0 0 20.25 16.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375A1.125 1.125 0 0 0 8.25 3.375v3.5m7.5 10.375H9.375A1.125 1.125 0 0 1 8.25 16.125v-9.25"/>
-          </svg>
-          Documents
-        </a></li>
-        <li><a>
-          <svg xmlns="http://www.w3.org/2000/svg" class="size-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z"/>
-          </svg>
-          Reports
-        </a></li>
-      </ul>
     </div>
-  </div>
-</div>
-
   </body>
 </html>
